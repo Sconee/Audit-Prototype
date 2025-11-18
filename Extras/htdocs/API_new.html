@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAKIKISHA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+            color: #E3B5F7;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .brand-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Page Title */
+        .page-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: #64748b;
+            margin-bottom: 2rem;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Upload Section */
+        .upload-area {
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 3rem;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            background: #f8fafc;
+        }
+
+        .upload-area:hover {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+
+        .upload-area.dragover {
+            border-color: #3b82f6;
+            background: #dbeafe;
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: #3b82f6;
+            margin-bottom: 1rem;
+        }
+
+        .upload-text {
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Results Section */
+        .results-section {
+            display: none;
+        }
+
+        .results-section.show {
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .stat-card.warning {
+            border-left-color: #f59e0b;
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+        }
+
+        .stat-card.danger {
+            border-left-color: #ef4444;
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        /* Table */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #475569;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #e2e8f0;
+            border-top: 4px solid #3b82f6;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        footer {
+            background: #1e293b;
+            color: white;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-text {
+            color: #94a3b8;
+            font-size: 0.875rem;
+        }
+
+        /* Alert */
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid #ef4444;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #E3B5F7;
+            border-left: 4px solid #10b981;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">
+                    <!--SVG Logo-->
+               <svg width="300" height="280" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+          <g fill="#333">
+            <rect x="240" y="80" width="32" height="160"/>
+            <rect x="180" y="100" width="32" height="160" transform="rotate(-25 196 180)"/>
+            <rect x="300" y="100" width="32" height="160" transform="rotate(25 316 180)"/>
+            <rect x="120" y="160" width="32" height="160" transform="rotate(-45 136 240)"/>
+            <rect x="360" y="160" width="32" height="160" transform="rotate(45 376 240)"/>
+            <rect x="60" y="220" width="32" height="160" transform="rotate(-65 76 300)"/>
+            <rect x="420" y="220" width="32" height="160" transform="rotate(65 436 300)"/>
+          </g>
+        </svg>
+                </div>
+                <div class="brand-name">HAKIKISHA</div>
+            </div>
+            <div class="user-info">
+                <span>ML API</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1 class="page-title">Audit Analysis</h1>
+        <p class="page-subtitle">Upload your log files for automated security analysis and compliance checking</p>
+
+        <!-- Alert Messages -->
+        <div id="alertBox" class="alert"></div>
+
+        <!-- Upload Card -->
+        <div class="card">
+            <h2 class="card-title">📁 Upload Log File</h2>
+            
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📤</div>
+                <p class="upload-text">
+                    <strong>Drag and drop your CSV file here</strong><br>
+                    or click to browse
+                </p>
+                <p style="color: #94a3b8; font-size: 0.875rem;">Supported format: CSV (max 10MB)</p>
+                <input type="file" id="fileInput" class="file-input" accept=".csv">
+            </div>
+
+            <div style="margin-top: 1.5rem; text-align: center;">
+                <span id="fileName" style="color: #64748b; margin-right: 1rem;"></span>
+                <button id="analyzeBtn" class="btn btn-primary" disabled>Analyze Logs</button>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p style="color: #64748b;">Analyzing your logs with ML algorithms...</p>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="results-section">
+            <!-- Summary Stats -->
+            <div class="card">
+                <h2 class="card-title">📊 Analysis Summary</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Events Analyzed</div>
+                        <div class="stat-value" id="totalEvents">0</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-label">Anomalies Detected</div>
+                        <div class="stat-value" id="anomaliesCount">0</div>
+                    </div>
+                    <div class="stat-card danger">
+                        <div class="stat-label">Average Risk Score</div>
+                        <div class="stat-value" id="riskScore">0%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Compliance Violations</div>
+                        <div class="stat-value" id="violationsCount">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Anomalies Table -->
+            <div class="card">
+                <h2 class="card-title">⚠️ Detected Anomalies</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>User ID</th>
+                                <th>Event Type</th>
+                                <th>Resource</th>
+                                <th>Risk Score</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="anomaliesTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Compliance Violations -->
+            <div class="card">
+                <h2 class="card-title">📋 Compliance Violations (COBIT Framework)</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Control ID</th>
+                                <th>Control Name</th>
+                                <th>Event Type</th>
+                                <th>User ID</th>
+                                <th>Risk Score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="violationsTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="card">
+                <h2 class="card-title">💡 Recommendations</h2>
+                <ul id="recommendationsList" style="list-style-position: inside; color: #475569; line-height: 2;">
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p class="footer-text">© 2025 HAKIKISHA Audit System. Machine Learning-Powered Security Analysis SYSTEM.</p>
+            <p class="footer-text" style="margin-top: 0.5rem;">Powered by Random Forest Algorithm | COBIT 2019 Framework</p>
+        </div>
+    </footer>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:8001';
+        let selectedFile = null;
+
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileName = document.getElementById('fileName');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const loading = document.getElementById('loading');
+        const resultsSection = document.getElementById('resultsSection');
+        const alertBox = document.getElementById('alertBox');
+
+        // Upload area click
+        uploadArea.addEventListener('click', () => fileInput.click());
+
+        // Drag and drop
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFileSelect(files[0]);
+            }
+        });
+
+        // File input change
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFileSelect(e.target.files[0]);
+            }
+        });
+
+        function handleFileSelect(file) {
+            if (!file.name.endsWith('.csv')) {
+                showAlert('Please select a CSV file', 'error');
+                return;
+            }
+            selectedFile = file;
+            fileName.textContent = `Selected: ${file.name}`;
+            analyzeBtn.disabled = false;
+        }
+
+        // Analyze button
+        analyzeBtn.addEventListener('click', async () => {
+            if (!selectedFile) return;
+
+            // Hide previous results
+            resultsSection.classList.remove('show');
+            alertBox.classList.remove('show');
+            
+            // Show loading
+            loading.classList.add('show');
+            analyzeBtn.disabled = true;
+
+            try {
+                const formData = new FormData();
+                formData.append('file', selectedFile);
+
+                const response = await fetch(`${API_BASE_URL}/upload-logs`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API Error: ${response.statusText}`);
+                }
+
+                const data = await response.json();
+                displayResults(data);
+                showAlert('Analysis completed successfully!', 'success');
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert(`Error: ${error.message}. Make sure your API is running on ${API_BASE_URL}`, 'error');
+            } finally {
+                loading.classList.remove('show');
+                analyzeBtn.disabled = false;
+            }
+        });
+
+        function displayResults(data) {
+            const analysis = data.analysis;
+            const violations = data.compliance_violations || [];
+
+            // Update summary stats
+            document.getElementById('totalEvents').textContent = analysis.total_events;
+            document.getElementById('anomaliesCount').textContent = analysis.anomalies_detected;
+            document.getElementById('riskScore').textContent = 
+                (analysis.average_risk_score * 100).toFixed(1) + '%';
+            document.getElementById('violationsCount').textContent = violations.length;
+
+            // Display anomalies
+            const anomaliesTable = document.getElementById('anomaliesTable');
+            anomaliesTable.innerHTML = '';
+            
+            const anomalies = analysis.anomaly_details || [];
+            if (anomalies.length === 0) {
+                anomaliesTable.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #64748b;">No anomalies detected</td></tr>';
+            } else {
+                anomalies.slice(0, 10).forEach(anomaly => {
+                    const row = document.createElement('tr');
+                    const riskLevel = anomaly.risk_score > 0.7 ? 'danger' : 'warning';
+                    row.innerHTML = `
+                        <td>${anomaly.timestamp}</td>
+                        <td>${anomaly.user_id}</td>
+                        <td>${anomaly.event_type}</td>
+                        <td>${anomaly.resource}</td>
+                        <td>${(anomaly.risk_score * 100).toFixed(1)}%</td>
+                        <td><span class="badge badge-${riskLevel}">${anomaly.status}</span></td>
+                    `;
+                    anomaliesTable.appendChild(row);
+                });
+            }
+
+            // Display violations
+            const violationsTable = document.getElementById('violationsTable');
+            violationsTable.innerHTML = '';
+            
+            if (violations.length === 0) {
+                violationsTable.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #64748b;">No compliance violations detected</td></tr>';
+            } else {
+                violations.slice(0, 10).forEach(violation => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td><strong>${violation.control_id}</strong></td>
+                        <td>${violation.control_name}</td>
+                        <td>${violation.event_type}</td>
+                        <td>${violation.user_id}</td>
+                        <td>${(violation.risk_score * 100).toFixed(1)}%</td>
+                    `;
+                    violationsTable.appendChild(row);
+                });
+            }
+
+            // Display recommendations
+            const recommendationsList = document.getElementById('recommendationsList');
+            recommendationsList.innerHTML = '';
+            const recommendations = [
+                'Review and investigate all flagged anomalous activities',
+                'Implement additional access controls for high-risk users',
+                'Monitor failed login attempts and unauthorized access patterns',
+                'Update security policies based on detected compliance violations',
+                'Schedule regular security audits to maintain compliance'
+            ];
+            recommendations.forEach(rec => {
+                const li = document.createElement('li');
+                li.textContent = rec;
+                recommendationsList.appendChild(li);
+            });
+
+            // Show results
+            resultsSection.classList.add('show');
+            resultsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showAlert(message, type) {
+            alertBox.textContent = message;
+            alertBox.className = `alert alert-${type} show`;
+            setTimeout(() => {
+                alertBox.classList.remove('show');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+timestamp,user_id,event_type,resource,ip_address,status,system_type
+2024-09-29T10:30:00,user_0001,failed_login,/admin/panel,203.45.67.89,failed,Linux
+2024-09-29T10:31:00,user_0001,failed_login,/admin/panel,203.45.67.89,failed,Linux
+2024-09-29T10:32:00,user_0001,privilege_escalation,/system,203.45.67.89,blocked,Linux
+2024-09-29T10:35:00,user_0002,login,/home/user,192.168.1.10,success,Windows
+2024-09-29T10:40:00,user_0003,file_access,/database,192.168.1.15,success,Database
+2024-09-29T14:22:00,user_0004,login,/home/user,192.168.1.25,success,Linux
+2024-09-29T23:15:00,user_0005,system_change,/system,156.78.90.12,success,Web_Server
+2024-09-29T23:16:00,user_0005,file_access,/backup,156.78.90.12,success,Database
+2024-09-29T02:30:00,user_0006,failed_login,/admin/panel,10.0.0.1,failed,Windows
+2024-09-29T15:45:00,user_0007,login,/home/user,192.168.1.20,success,MacOS

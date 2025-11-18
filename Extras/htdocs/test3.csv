@@ -1,0 +1,4 @@
+timestamp,user_id,event_type,resource,ip_address,status,system_type
+2024-09-29T10:30:00,user_0001,login,/home,192.168.1.1,success,Windows
+2024-09-29T10:31:00,user_0002,logout,/home,192.168.1.2,success,Linux
+2024-09-29T10:32:00,user_0003,login,/home,192.168.1.3,success,MacOS
